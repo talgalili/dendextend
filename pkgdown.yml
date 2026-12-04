@@ -1,9 +1,9 @@
-pandoc: 3.1.11
-pkgdown: 2.1.3
+pandoc: 3.8.3
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   Cluster_Analysis: Cluster_Analysis.html
   dendextend: dendextend.html
   FAQ: FAQ.html
   Quick_Introduction: Quick_Introduction.html
-last_built: 2025-07-18T07:10Z
+last_built: 2026-12-04T14:56Z
