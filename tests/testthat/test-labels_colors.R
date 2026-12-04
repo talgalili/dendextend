@@ -21,7 +21,7 @@ test_that("Setting and extracting leaves color", {
   # getting it (without labels)
   expect_equal(labels_colors(dend, labels = FALSE), 2:4)
   # getting it (with labels)
-  expect_equal(labels_colors(dend), structure(2:4, .Names = c("Arizona", "Alabama", "Alaska")))
+  expect_equal(labels_colors(dend), structure(2:4, names = c("Arizona", "Alabama", "Alaska")))
   
   # if 'value' parameter missing
   dendextend_options("warn", T)
@@ -48,7 +48,7 @@ test_that("Setting and extracting leaves color (some are NA)", {
   # getting it (without labels)
   expect_equal(labels_colors(dend, labels = FALSE), c(2, NA, 4))
   # getting it (with labels)
-  expect_equal(labels_colors(dend), structure(c(2, NA, 4), .Names = c("Arizona", "Alabama", "Alaska")))
+  expect_equal(labels_colors(dend), structure(c(2, NA, 4), names = c("Arizona", "Alabama", "Alaska")))
 })
 
 

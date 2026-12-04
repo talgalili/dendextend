@@ -635,7 +635,7 @@ leaf_Colors <- function(d, col_to_return = c("edge", "node", "label")) {
         label = attr(n, "nodePar")$lab.col
       )
       if (is.null(col)) col <- NA_character_
-      structure(col, .Names = attr(n, "label"))
+      structure(col, names = attr(n, "label"))
     } else {
       NULL
     }

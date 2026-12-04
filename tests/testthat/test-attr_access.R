@@ -101,14 +101,14 @@ test_that("Get a dendrogram nodes attributes", {
   # plot(dend)
   # dput(get_nodes_attr(dend, "nodePar"))
   should_be <- list(
-    NA, structure(list(lab.col = "#CC476B", pch = NA, lab.cex = 0.9), .Names = c(
+    NA, structure(list(lab.col = "#CC476B", pch = NA, lab.cex = 0.9), names = c(
       "lab.col",
       "pch", "lab.cex"
     )), NA, structure(list(
       lab.col = "#228B00", pch = NA,
       lab.cex = 1.2
-    ), .Names = c("lab.col", "pch", "lab.cex")),
-    structure(list(lab.col = "#0082CE", pch = NA, lab.cex = 0.9), .Names = c(
+    ), names = c("lab.col", "pch", "lab.cex")),
+    structure(list(lab.col = "#0082CE", pch = NA, lab.cex = 0.9), names = c(
       "lab.col",
       "pch", "lab.cex"
     ))
@@ -152,7 +152,7 @@ test_that("get_leaves_nodePar works", {
   expect_identical(get_leaves_nodePar(dend, simplify = TRUE), rep(NA, 3))
 
   labels_colors(dend) <- 1:3
-  should_be <- structure(c(1L, NA, 2L, NA, 3L, NA), .Names = c(
+  should_be <- structure(c(1L, NA, 2L, NA, 3L, NA), names = c(
     "lab.col", "pch",
     "lab.col", "pch", "lab.col", "pch"
   ))
@@ -160,13 +160,13 @@ test_that("get_leaves_nodePar works", {
 
   dend <- assign_values_to_leaves_nodePar(dend, 2, "lab.cex")
   #    dput(get_leaves_nodePar(dend))
-  should_be <- list(structure(list(lab.col = 1L, pch = NA, lab.cex = 2), .Names = c(
+  should_be <- list(structure(list(lab.col = 1L, pch = NA, lab.cex = 2), names = c(
     "lab.col",
     "pch", "lab.cex"
-  )), structure(list(lab.col = 2L, pch = NA, lab.cex = 2), .Names = c(
+  )), structure(list(lab.col = 2L, pch = NA, lab.cex = 2), names = c(
     "lab.col",
     "pch", "lab.cex"
-  )), structure(list(lab.col = 3L, pch = NA, lab.cex = 2), .Names = c(
+  )), structure(list(lab.col = 3L, pch = NA, lab.cex = 2), names = c(
     "lab.col",
     "pch", "lab.cex"
   )))
@@ -227,7 +227,7 @@ test_that("Assigning several values to a tree's leaves nodePar", {
   # notice how pch is added automatically!
   expect_identical(length(dend_leaf_nodePar), 3L)
   expect_identical(names(dend_leaf_nodePar), c("lab.cex", "pch", "lab.col"))
-  should_be <- structure(list(lab.cex = 2, pch = NA, lab.col = 3), .Names = c(
+  should_be <- structure(list(lab.cex = 2, pch = NA, lab.col = 3), names = c(
     "lab.cex",
     "pch", "lab.col"
   ))

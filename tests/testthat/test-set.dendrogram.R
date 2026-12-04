@@ -52,7 +52,7 @@ test_that("labels options works", {
   new_col_labels <- structure(c(
     "#CC476B", "#B76100", "#917600", "#518600", "#009232",
     "#009681", "#008FB7", "#1678D5", "#A352D1", "#CB39AA"
-  ), .Names = c(
+  ), names = c(
     "123",
     "145", "126", "109", "23", "29", "94", "59", "67", "97"
   ))
@@ -171,7 +171,7 @@ test_that("branches options works", {
 
   # checking we got a nice list:
   # dput(attr(tmp,"edgePar"))
-  should_be <- structure(list(col = 1, lwd = 2, lty = 1), .Names = c(
+  should_be <- structure(list(col = 1, lwd = 2, lty = 1), names = c(
     "col",
     "lwd", "lty"
   ))

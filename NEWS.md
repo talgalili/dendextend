@@ -1,3 +1,9 @@
+dendextend 1.19.2 (2026-12-04)
+==============================
+## BUG FIXES
+- Make ggplot dendrogram test robust across older and newer ggplot2 internals.
+- Replace deprecated `structure()` special names in package sources, tests, docs, and vignettes.
+
 dendextend 1.19.1 (2025-07-15)
 ==============================
 ## BUG FIXES

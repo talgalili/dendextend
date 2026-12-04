@@ -25,7 +25,7 @@ test_that("Turning factor into an integer", {
   #    dput(fac2num(x))
   expect_identical(
     fac2num(x),
-    structure(c(2, 3, 4), .Names = c("a", "b", "c"))
+    structure(c(2, 3, 4), names = c("a", "b", "c"))
   )
   expect_identical(fac2num(x, keep_names = FALSE), c(2, 3, 4))
 })
@@ -385,7 +385,7 @@ test_that("Testing sort_levels_values works", {
   #    dput(apply(x, 2, sort_levels_values))
   expect_identical(
     apply(x, 2, sort_levels_values),
-    structure(c(3, 4, 1, 2), .Dim = c(2L, 2L), .Dimnames = list(c(
+    structure(c(3, 4, 1, 2), dim = c(2L, 2L), dimnames = list(c(
       "a",
       "b"
     ), NULL))
@@ -514,7 +514,7 @@ test_that("heights_per_k.dendrogram", {
     hclust(method = "average") %>%
     as.dendrogram()
   tmp <- heights_per_k.dendrogram(dend15)
-  tmp_should_be <- structure(c(2.75, 2.25, 1.25, 0.75), .Names = c("1", "2", "3", "5"))
+  tmp_should_be <- structure(c(2.75, 2.25, 1.25, 0.75), names = c("1", "2", "3", "5"))
   expect_equal(tmp, tmp_should_be)
 
   dend15 <- c(1:5) %>%
@@ -523,7 +523,7 @@ test_that("heights_per_k.dendrogram", {
     as.dendrogram()
   # dput(tmp)
   expect_warning(tmp <- heights_per_k.dendrogram(dend15))
-  tmp_should_be <- structure(c(Inf, -Inf), .Names = c("1", "5"))
+  tmp_should_be <- structure(c(Inf, -Inf), names = c("1", "5"))
   expect_equal(tmp, tmp_should_be)
 })
 
