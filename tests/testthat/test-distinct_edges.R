@@ -50,7 +50,7 @@ test_that("dist.dendlist work", {
   #    dput(as.matrix(tmp))
   expect_identical(
     as.matrix(tmp),
-    structure(c(0, 0, 4, 0, 0, 4, 4, 4, 0), .Dim = c(3L, 3L), .Dimnames = list(
+    structure(c(0, 0, 4, 0, 0, 4, 4, 4, 0), dim = c(3L, 3L), dimnames = list(
       c("1", "2", "3"), c("1", "2", "3")
     ))
   )

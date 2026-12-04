@@ -42,17 +42,17 @@ test_that("as.ggdend.dendrogram works", {
     ), lwd = c(1, 1, 1.5, 1.5, 1.5, 1.5, 1, 1), lty = c(
       1,
       1, 3, 3, 1, 1, 1, 1
-    )), .Names = c(
+    )), names = c(
       "x", "y", "xend", "yend", "col",
       "lwd", "lty"
     ), row.names = c(NA, 8L), class = "data.frame"),
-    labels = structure(list(x = c(1, 2, 3), y = c(0, 0, 0), label = structure(1:3, .Label = c(
+    labels = structure(list(x = c(1, 2, 3), y = c(0, 0, 0), label = structure(1:3, levels = c(
       "3",
       "1", "2"
     ), class = "factor"), col = c(
       "#CC476B", "#228B00",
       "#0082CE"
-    ), cex = c(0.9, 1.2, 0.9)), .Names = c(
+    ), cex = c(0.9, 1.2, 0.9)), names = c(
       "x", "y",
       "label", "col", "cex"
     ), row.names = c(NA, 3L), class = "data.frame"),
@@ -68,14 +68,14 @@ test_that("as.ggdend.dendrogram works", {
     ), height = c(2, 0, 1, 0, 0), leaf = c(
       NA, TRUE,
       NA, TRUE, TRUE
-    )), .Names = c(
+    )), names = c(
       "x", "y", "pch", "cex", "col",
       "members", "midpoint", "height", "leaf"
     ), row.names = c(
       NA,
       -5L
     ), class = "data.frame")
-  ), .Names = c(
+  ), names = c(
     "segments", "labels",
     "nodes"
   ), class = "ggdend")
@@ -101,7 +101,7 @@ test_that("as.ggdend.dendrogram works", {
   ), lwd = c(
     NA, NA, NA, NA, NA, NA,
     NA, NA
-  ), lty = c(NA, NA, NA, NA, NA, NA, NA, NA)), .Names = c(
+  ), lty = c(NA, NA, NA, NA, NA, NA, NA, NA)), names = c(
     "x",
     "y", "xend", "yend", "col", "lwd", "lty"
   ), row.names = c(
@@ -110,13 +110,13 @@ test_that("as.ggdend.dendrogram works", {
   ), class = "data.frame"), labels = structure(list(x = c(
     1,
     2, 3
-  ), y = c(0, 0, 0), label = structure(1:3, .Label = c(
+  ), y = c(0, 0, 0), label = structure(1:3, levels = c(
     "3",
     "1", "2"
   ), class = "factor"), col = c(NA, NA, NA), cex = c(
     NA,
     NA, NA
-  )), .Names = c("x", "y", "label", "col", "cex"), row.names = c(
+  )), names = c("x", "y", "label", "col", "cex"), row.names = c(
     NA,
     3L
   ), class = "data.frame"), nodes = structure(list(
@@ -134,10 +134,10 @@ test_that("as.ggdend.dendrogram works", {
       NA, TRUE, NA,
       TRUE, TRUE
     )
-  ), .Names = c(
+  ), names = c(
     "x", "y", "pch", "cex", "col", "members",
     "midpoint", "height", "leaf"
-  ), row.names = c(NA, -5L), class = "data.frame")), .Names = c(
+  ), row.names = c(NA, -5L), class = "data.frame")), names = c(
     "segments",
     "labels", "nodes"
   ), class = "ggdend")
@@ -161,16 +161,14 @@ test_that("as.ggdend.dendrogram works", {
   
 })
 
-test_that("ggplot doesn't have warnings for dendrograms", {
-   library(ggplot2)
-   library(dendextend)
-   g <- ggplot(as.dendrogram(hclust(dist(mtcars))))
-   built_plot <- ggplot_build(g)
-   if (packageVersion("ggplot2") >= "4.0.0") {
-      expect_identical(names(attributes(built_plot)), c("class", "S7_class", "data", "layout", "plot"))
-   } else {
-      expect_identical(names(built_plot), c("data", "layout", "plot"))   
-   }
+test_that("ggplot builds the dendrogram segments", {
+   dend <- as.dendrogram(hclust(dist(mtcars)))
+   plot <- ggplot2::ggplot(dend)
+
+   expect_equal(
+      nrow(ggplot2::layer_data(plot)),
+      nrow(as.ggdend(dend)$segments)
+   )
 })
 
 

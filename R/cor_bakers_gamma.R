@@ -33,8 +33,8 @@
 #' The first location (from left) where the two vectors have the same A dendrogram, after adjusting the members attr in all of its nodes.
 #' @examples
 #'
-#' item1 <- structure(c(1L, 1L, 1L, 1L), .Names = c("1", "2", "3", "4"))
-#' item2 <- structure(c(1L, 1L, 2L, 2L), .Names = c("1", "2", "3", "4"))
+#' item1 <- structure(c(1L, 1L, 1L, 1L), names = c("1", "2", "3", "4"))
+#' item2 <- structure(c(1L, 1L, 2L, 2L), names = c("1", "2", "3", "4"))
 #' lowest_common_branch(item1, item2)
 lowest_common_branch <- function(item1, item2, ...) {
   # for two rows of cluster belonging,
