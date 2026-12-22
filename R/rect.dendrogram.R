@@ -259,8 +259,16 @@ rect.dendrogram <- function(tree, k = NULL, which = NULL, x = NULL, h = NULL, bo
 
     # allow for a vectorized version of "text"
     if (!is.null(text)) {
-      text((m[which[n]] + m[which[n] + 1] + 1) / 2,
-        grconvertY(grconvertY(par("usr")[3L], "user", "ndc") + 0.02, "ndc", "user"),
+      text_pos_leaves <- (m[which[n]] + m[which[n] + 1] + 1) / 2
+      if (!horiz) {
+        text_x <- text_pos_leaves
+        text_y <- grconvertY(grconvertY(par("usr")[3L], "user", "ndc") + 0.02, "ndc", "user")
+      } else {
+        text_x <- grconvertX(grconvertX(par("usr")[2L], "user", "ndc") - 0.02, "ndc", "user")
+        text_y <- text_pos_leaves
+      }
+      text(text_x,
+        text_y,
         text[n],
         cex = text_cex, col = text_col
       )
