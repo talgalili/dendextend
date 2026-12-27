@@ -34,7 +34,7 @@
 
     <span class="caret"></span>
   </a>
-  <ul class="dropdown-menu" role="menu"><li>
+  <ul class="dropdown-menu"><li>
       <a href="../articles/Cluster_Analysis.html">Hierarchical cluster analysis on famous data sets - enhanced with the _dendextend_ package</a>
     </li>
     <li>
@@ -70,7 +70,9 @@
 <h2 class="page-header" data-toc-text="1.19.2" id="dendextend-1192-2026-12-04">dendextend 1.19.2 (2026-12-04)<a class="anchor" aria-label="anchor" href="#dendextend-1192-2026-12-04"></a></h2>
 <div class="section level3">
 <h3 id="bug-fixes-1-19-2">BUG FIXES<a class="anchor" aria-label="anchor" href="#bug-fixes-1-19-2"></a></h3>
-<ul><li>Make ggplot dendrogram test robust across older and newer ggplot2 internals.</li>
+<ul><li>
+<code>rect.dendrogram</code> - fix the placement of the <code>text</code> labels when <code>horiz = TRUE</code>. Each label is now centred vertically on the rectangle of its cluster. (<a href="https://github.com/talgalili/dendextend/issues/25" class="external-link">#25</a>)</li>
+<li>Make ggplot dendrogram test robust across older and newer ggplot2 internals.</li>
 <li>Replace deprecated <code><a href="https://rdrr.io/r/base/structure.html" class="external-link">structure()</a></code> special names in package sources, tests, docs, and vignettes.</li>
 </ul></div>
 </div>
