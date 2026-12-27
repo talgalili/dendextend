@@ -1,6 +1,7 @@
 dendextend 1.19.2 (2026-12-04)
 ==============================
 ## BUG FIXES
+- `rect.dendrogram` - fix the placement of the `text` labels when `horiz = TRUE`. Each label is now centred vertically on the rectangle of its cluster. (#25)
 - Make ggplot dendrogram test robust across older and newer ggplot2 internals.
 - Replace deprecated `structure()` special names in package sources, tests, docs, and vignettes.
 
